@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/gate.css">
-  <link rel="stylesheet" href="../shared/motion.css">
+  <link rel="stylesheet" href="../shared/gate.css?v=2">
+  <link rel="stylesheet" href="../shared/motion.css?v=2">
   <style>
     :root {
       --linen: #faf8f2;
@@ -538,15 +538,15 @@
       right: 0;
       bottom: 0;
       z-index: 9980;
-      background: rgba(250, 248, 242, 0.94);
+      background: rgba(250, 248, 242, 0.96);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--rule);
-      padding: 12px 24px;
+      padding: 12px 380px 12px 28px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 18px;
+      justify-content: flex-start;
+      gap: 16px;
       flex-wrap: wrap;
       font-size: 0.78rem;
       color: var(--ink);
@@ -721,11 +721,11 @@
       <section id="contact" class="chapter chapter-alt">
         <div class="container">
           <div class="res-grid" data-reveal>
-            <div class="map-pane">
+            <div class="map-pane" style="overflow:hidden;isolation:isolate;">
               <iframe
                 title="La Verte Campagne, 1 Rue de l'Orgerie, 53200 Saint-Fort"
                 loading="lazy"
-                src="https://www.google.com/maps?q=La+Verte+Campagne,+1+Rue+de+l%27Orgerie,+53200+Saint-Fort&output=embed">
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-0.7171%2C47.8050%2C-0.6971%2C47.8162&amp;layer=mapnik&amp;marker=47.81062%2C-0.70708">
               </iframe>
             </div>
             <form class="res-form" onsubmit="event.preventDefault(); alert('Aperçu de maquette : ce formulaire sera relié à votre adresse e-mail lors de la mise en ligne.');">
@@ -813,8 +813,8 @@
       <button type="button" class="cookie-accept" onclick="document.getElementById('cookie-bar').style.display='none'">JE SUIS D'ACCORD</button>
     </div>
   </div>
-  <script src="../shared/gate.js"></script>
-  <script src="../shared/motion.js"></script>
+  <script src="../shared/gate.js?v=2"></script>
+  <script src="../shared/motion.js?v=2"></script>
   <script>
     (function () {
       const slides = Array.from(document.querySelectorAll('.hero-slider .slide'));
