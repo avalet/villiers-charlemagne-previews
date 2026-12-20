@@ -10,6 +10,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const company = document.body.dataset.company || 'cette entreprise';
     const expectedHash = (document.body.dataset.hash || '').trim().toLowerCase();
+    const accent = document.body.dataset.accent || '';
     const storageKey = 'preview_unlocked_' + expectedHash.slice(0, 12);
 
     function unlock(skipAnim) {
@@ -44,11 +45,15 @@
 
     const gate = document.createElement('div');
     gate.id = 'preview-gate';
+    if (accent) gate.style.setProperty('--g-accent', accent);
     gate.innerHTML = `
       <form class="gate-card" id="gate-form" autocomplete="off">
-        <div class="gate-badge">Maquette privée &bull; Accès restreint</div>
-        <h1 class="gate-title">Proposition de refonte — ${company}</h1>
-        <p class="gate-subtitle">Cet aperçu interactif est réservé exclusivement à l'équipe de <strong>${company}</strong>. Veuillez saisir le mot de passe communiqué par e-mail et confirmer la mention ci-dessous.</p>
+        <div class="gate-meta">
+          <span class="gate-badge">Maquette privée</span>
+          <span class="gate-code">Accès restreint</span>
+        </div>
+        <h1 class="gate-title">${company}</h1>
+        <p class="gate-subtitle">Cet aperçu de refonte est réservé exclusivement à l'équipe de <strong>${company}</strong>. Veuillez saisir le mot de passe transmis par e-mail et confirmer la mention ci-dessous.</p>
 
         <div class="gate-field">
           <label for="gate-password">Mot de passe d'accès</label>

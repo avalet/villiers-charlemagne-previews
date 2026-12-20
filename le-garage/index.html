@@ -8,232 +8,437 @@
   <link rel="icon" href="https://www.garagedelagare.info/wp-content/uploads/2024/06/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../shared/gate.css">
   <link rel="stylesheet" href="../shared/motion.css">
   <style>
     :root {
-      --bg: #f5f7f2;
-      --red: #c82333;
-      --olive: #2f4f2f;
-      --olive-dark: #1d321d;
-      --ink: #1a211a;
-      --muted: #4f5c4f;
+      --chalk: #f5f4ee;
+      --paper: #ffffff;
+      --ink: #121412;
+      --red: #dc1e28;
+      --moss: #243b18;
+      --muted: #4b524b;
+      --border: 1.5px solid #121412;
+      --gate-accent: #dc1e28;
+      --progress-color: #dc1e28;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(200, 35, 51, 0.08), transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(47, 79, 47, 0.1), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Floating Glass Header */
-    header {
-      position: sticky;
-      top: 14px;
-      z-index: 100;
-      margin: 14px auto 0;
-      max-width: 1090px;
-      padding: 14px 24px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 14px 38px rgba(29, 50, 29, 0.09), inset 0 1px 0 #fff;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--chalk);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* Exhibition-Catalogue Sticky Header (strictly 0px sharp edges) */
+    .gallery-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 244, 238, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: var(--border);
+    }
+
     .header-top {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .wordmark {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .wordmark .ar {
+      color: var(--red);
+    }
+
+    .tagline {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .search-form {
+      display: flex;
+      border: var(--border);
+      background: var(--paper);
+    }
+
+    .search-form input {
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      width: 210px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-form button {
+      border: none;
+      border-left: var(--border);
+      background: var(--chalk);
+      padding: 0 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .search-form button:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .nav-strip {
+      border-top: var(--border);
+      background: var(--chalk);
+    }
+
+    .nav-strip-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav-strip a {
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 12px 18px;
+      border-right: 1px solid rgba(18, 20, 18, 0.2);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-strip a:hover,
+    .nav-strip a.active {
+      background: var(--moss);
+      color: #ffffff;
+    }
+
+    .nav-strip a .ar-nav {
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .nav-strip a:hover .ar-nav,
+    .nav-strip a.active .ar-nav {
+      color: #f8b4b4;
+    }
+
+    /* Main Exhibition Poster Grid */
+    .poster-frame {
+      max-width: 1380px;
+      margin: 0 auto;
+      border-left: var(--border);
+      border-right: var(--border);
+    }
+
+    .poster-hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      border-bottom: var(--border);
+    }
+
+    .poster-left {
+      padding: 56px 48px;
+      border-right: var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 44px;
+    }
+
+    .page-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(18, 20, 18, 0.2);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .brand-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--red);
-      letter-spacing: -0.03em;
-      text-decoration: none;
-    }
-    .brand-tag { font-size: 0.88rem; color: var(--muted); }
-    .search-box input {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(47, 79, 47, 0.2);
-      background: rgba(255, 255, 255, 0.85);
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px solid rgba(47, 79, 47, 0.1);
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--olive-dark);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 999px;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    nav a:hover, nav a.active { background: var(--olive); color: #fff; }
 
-    /* Main Showcase */
-    main { padding: 48px 0 84px; }
-    .welcome-pill {
-      display: inline-flex;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(47, 79, 47, 0.1);
-      color: var(--olive-dark);
+    .page-meta h1 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
       font-weight: 600;
-      font-size: 0.86rem;
+      color: var(--moss);
+    }
+
+    .welcome-line {
+      font-family: "Inter", sans-serif;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .welcome-line strong {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .genre-stamp {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--moss);
+      color: #fff;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .gig-date {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-weight: 600;
+      color: var(--red);
       margin-bottom: 14px;
     }
-    .page-h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--olive-dark);
-      margin-bottom: 10px;
-    }
-    .welcome-text { font-size: 1.12rem; color: var(--muted); margin-bottom: 36px; }
 
-    .event-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 32px;
-      align-items: center;
-      margin-bottom: 48px;
-    }
-    .event-card {
-      padding: 44px 40px;
-      border-radius: 32px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 60px rgba(29, 50, 29, 0.09);
-    }
-    .event-kicker {
-      color: var(--olive);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-    .event-date {
-      font-size: 1.25rem;
-      font-weight: 600;
+    .gig-band {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.7rem, 5.2vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
       color: var(--ink);
-      margin-bottom: 12px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
     }
-    .event-band {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
-      font-weight: 700;
-      color: var(--red);
-      line-height: 1.08;
-      margin-bottom: 24px;
-    }
-    .event-drawing {
-      border-radius: 28px;
-      overflow: hidden;
-      background: #fff;
-      padding: 20px;
-      box-shadow: 0 22px 54px rgba(29, 50, 29, 0.1);
-      display: grid;
-      place-items: center;
-    }
-    .event-drawing img { max-width: 100%; height: auto; border-radius: 18px; display: block; }
 
-    .old-site-note {
-      padding: 22px 28px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(47, 79, 47, 0.14);
-      margin-bottom: 40px;
+    .gig-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(18, 20, 18, 0.2);
+    }
+
+    .btn-poster {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      border: var(--border);
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn-poster:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .tel-mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .tel-mono:hover { color: var(--red); border-color: var(--red); }
+
+    /* Right Lithograph Artwork Frame */
+    .poster-right {
+      background: var(--paper);
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lithograph {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      padding: 16px;
+      border: var(--border);
+      background: #fff;
+      box-shadow: 10px 10px 0 var(--ink);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lithograph:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 14px 14px 0 var(--red);
+    }
+
+    .lithograph img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Archive Ribbon */
+    .archive-ribbon {
+      padding: 28px 48px;
+      border-bottom: var(--border);
+      background: var(--paper);
       text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.86rem;
       color: var(--muted);
     }
-    .old-site-note a { color: var(--red); font-weight: 700; text-decoration: none; }
-    .old-site-note a:hover { text-decoration: underline; }
 
-    .venue-photo {
-      border-radius: 32px;
-      overflow: hidden;
-      box-shadow: 0 26px 64px rgba(29, 50, 29, 0.14);
+    .archive-ribbon a {
+      color: var(--red);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--red);
     }
-    .venue-photo img { width: 100%; max-height: 520px; object-fit: cover; display: block; }
 
-    @media (max-width: 860px) {
-      .event-grid { grid-template-columns: 1fr; }
-      header { margin: 12px 16px 0; }
-      .event-card { padding: 32px 24px; }
+    .archive-ribbon a:hover { background: var(--red); color: #fff; }
+
+    /* Red-Fronted Venue Architectural Showcase */
+    .venue-section {
+      padding: 48px;
+      background: var(--chalk);
+      border-bottom: var(--border);
+    }
+
+    .venue-frame {
+      display: block;
+      border: var(--border);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .venue-frame img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 980px) {
+      .poster-hero { grid-template-columns: 1fr; }
+      .poster-left { border-right: none; border-bottom: var(--border); padding: 40px 26px; }
+      .poster-right { padding: 36px 26px; }
+      .archive-ribbon { padding: 24px 20px; }
+      .venue-section { padding: 28px 20px; }
+    }
+
+    @media (max-width: 640px) {
+      .header-top { padding: 14px 20px; }
+      .search-form { width: 100%; }
+      .search-form input { width: 100%; }
+      .nav-strip a { padding: 10px 12px; font-size: 0.66rem; }
     }
   </style>
 </head>
-<body class="gate-locked" data-company="le gARage" data-hash="5e6d64b5ca79985a9a405cdae6e0e03201e184bc66921391e8dac5523bc04f1f">
+<body class="gate-locked" data-company="le gARage" data-accent="#dc1e28" data-hash="5e6d64b5ca79985a9a405cdae6e0e03201e184bc66921391e8dac5523bc04f1f">
   <div id="site-content">
-    <header>
+    <header class="gallery-header">
       <div class="header-top">
         <div>
-          <a class="brand-title" href="#accueil">le gARage</a>
-          <p class="brand-tag">Site officiel du gARage, à Château-Gontier sur Mayenne</p>
+          <a class="wordmark" href="#accueil">le g<span class="ar">AR</span>age</a>
+          <p class="tagline">Site officiel du gARage, à Château-Gontier sur Mayenne</p>
         </div>
-        <div class="search-box">
-          <input type="search" placeholder="Recherche" aria-label="Recherche">
-        </div>
+        <form class="search-form" action="https://www.garagedelagare.info/" method="get" target="_blank">
+          <input type="search" name="s" placeholder="Recherche" aria-label="Recherche">
+          <button type="submit" aria-label="Rechercher">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </form>
       </div>
-      <nav aria-label="Menu principal">
-        <a href="#accueil" class="active">Accueil</a>
-        <a href="https://www.garagedelagare.info/actualites/" target="_blank" rel="noopener">Actualités</a>
-        <a href="https://www.garagedelagare.info/spectacles/" target="_blank" rel="noopener">Spectacles</a>
-        <a href="https://www.garagedelagare.info/expositions/" target="_blank" rel="noopener">Expositions</a>
-        <a href="https://www.garagedelagare.info/lart-dans-les-jardins/" target="_blank" rel="noopener">l’ARt dans les jARdins</a>
-        <a href="https://www.garagedelagare.info/autres-evenements/" target="_blank" rel="noopener">Autres événements</a>
-        <a href="https://www.garagedelagare.info/infos-pratiques/" target="_blank" rel="noopener">Infos pratiques</a>
-        <a href="https://www.garagedelagare.info/liens/" target="_blank" rel="noopener">Liens</a>
+      <nav class="nav-strip" aria-label="Menu principal">
+        <div class="nav-strip-inner">
+          <a href="#accueil" class="active">Accueil</a>
+          <a href="https://www.garagedelagare.info/actualites/" target="_blank" rel="noopener">Actualités</a>
+          <a href="https://www.garagedelagare.info/spectacles/" target="_blank" rel="noopener">Spectacles</a>
+          <a href="https://www.garagedelagare.info/expositions/" target="_blank" rel="noopener">Expositions</a>
+          <a href="https://www.garagedelagare.info/lart-dans-les-jardins/" target="_blank" rel="noopener">l’<span class="ar-nav">AR</span>t dans les j<span class="ar-nav">AR</span>dins</a>
+          <a href="https://www.garagedelagare.info/autres-evenements/" target="_blank" rel="noopener">Autres événements</a>
+          <a href="https://www.garagedelagare.info/infos-pratiques/" target="_blank" rel="noopener">Infos pratiques</a>
+          <a href="https://www.garagedelagare.info/liens/" target="_blank" rel="noopener">Liens</a>
+        </div>
       </nav>
     </header>
 
-    <main id="accueil" class="container">
-      <div data-reveal>
-        <span class="welcome-pill">Château-Gontier sur Mayenne</span>
-        <h1 class="page-h1">Accueil</h1>
-        <p class="welcome-text">Bienvenue sur le site du gARage !</p>
-      </div>
+    <main id="accueil" class="poster-frame">
+      <section class="poster-hero">
+        <div class="poster-left" data-reveal>
+          <div>
+            <div class="page-meta">
+              <h1>Accueil</h1>
+              <span>Château-Gontier sur Mayenne</span>
+            </div>
+            <p class="welcome-line" style="margin-top: 22px;">Bienvenue sur le site du <strong>gARage</strong> !</p>
 
-      <section class="event-grid">
-        <div class="glass-card event-card" data-reveal>
-          <div class="event-kicker">CONCERT COUNTRY &amp; BLUEGRASS</div>
-          <div class="event-date">Samedi 16 janvier à 20h30</div>
-          <div class="event-band">DADDY’S DRUNK AGAIN</div>
-          <a class="glass-btn" href="mailto:contact@garagedelagare.info" style="display:inline-flex;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#c82333,#9b1b28);color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,0.3);">Réserver / Contact</a>
+            <span class="genre-stamp">CONCERT COUNTRY &amp; BLUEGRASS</span>
+            <div class="gig-date">Samedi 16 janvier &nbsp;à 20h30</div>
+            <h2 class="gig-band">DADDY’S<br>DRUNK<br>AGAIN</h2>
+          </div>
+
+          <div class="gig-actions">
+            <a class="spec-btn btn-poster" href="mailto:contact@garagedelagare.info"><span>contact@garagedelagare.info</span></a>
+            <a class="tel-mono" href="tel:+33620474671">06 20 47 46 71</a>
+          </div>
         </div>
-        <a class="event-drawing img-frame" href="https://www.garagedelagare.info/wp-content/uploads/2026/12/dda_drawing_small.jpg" target="_blank" rel="noopener" data-reveal data-reveal-delay="1">
-          <img src="https://www.garagedelagare.info/wp-content/uploads/2026/12/dda_drawing_small.jpg" alt="">
-        </a>
+
+        <div class="poster-right" data-reveal="curtain" data-reveal-delay="1">
+          <a class="lithograph img-frame" href="https://www.garagedelagare.info/wp-content/uploads/2026/12/dda_drawing_small.jpg" data-lightbox="https://www.garagedelagare.info/wp-content/uploads/2026/12/dda_drawing_small.jpg">
+            <img src="https://www.garagedelagare.info/wp-content/uploads/2026/12/dda_drawing_small.jpg" alt="">
+          </a>
+        </div>
       </section>
 
-      <div class="glass-card old-site-note" data-reveal>
+      <div class="archive-ribbon" data-reveal>
         Pour les nostalgiques, vous pouvez toujours accéder à l’ancienne version du site sur <a href="http://old.garagedelagare.info" target="_blank" rel="noopener">old.garagedelagare.info</a>.
       </div>
 
-      <a class="venue-photo img-frame" style="display:block;" href="https://www.garagedelagare.info/wp-content/uploads/2021/11/le-gARage-nov2021-small.jpg" target="_blank" rel="noopener" data-reveal>
-        <img src="https://www.garagedelagare.info/wp-content/uploads/2021/11/le-gARage-nov2021-small.jpg" alt="" loading="lazy">
-      </a>
+      <section class="venue-section">
+        <a class="venue-frame img-frame" href="https://www.garagedelagare.info/wp-content/uploads/2021/11/le-gARage-nov2021-small.jpg" data-lightbox="https://www.garagedelagare.info/wp-content/uploads/2021/11/le-gARage-nov2021-small.jpg" data-reveal="curtain">
+          <img src="https://www.garagedelagare.info/wp-content/uploads/2021/11/le-gARage-nov2021-small.jpg" alt="" loading="lazy">
+        </a>
+      </section>
     </main>
   </div>
   <script src="../shared/gate.js"></script>

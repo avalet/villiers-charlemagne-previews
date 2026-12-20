@@ -7,292 +7,646 @@
   <title>Chauffagiste | Cordier energies | Cosmes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../shared/gate.css">
   <link rel="stylesheet" href="../shared/motion.css">
   <style>
     :root {
-      --bg: #f6f8fa;
-      --teal: #114b5f;
-      --teal-deep: #0b3342;
-      --warm: #ebe4d8;
-      --ink: #16222c;
-      --muted: #52616f;
+      --anthracite: #161a1e;
+      --anthracite-soft: #22282f;
+      --prussian: #094563;
+      --prussian-deep: #062e42;
+      --limestone: #f5f3ee;
+      --paper: #ffffff;
+      --ink: #181c20;
+      --muted: #525d68;
+      --line: rgba(22, 26, 30, 0.14);
+      --spectrum: linear-gradient(90deg, #7c3aed 0%, #0b5577 34%, #e04f5f 67%, #5bb339 100%);
+      --gate-accent: #0ea5e9;
+      --progress-color: #094563;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 10% 10%, rgba(17, 75, 95, 0.08), transparent 40%),
-        var(--bg);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
       color: var(--ink);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    /* Top utility bar */
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+    /* Dual-tier Swiss Precision Header */
     .utility-bar {
-      background: var(--teal-deep);
-      color: rgba(255,255,255,0.9);
-      font-size: 0.86rem;
-      padding: 8px 0;
+      background: var(--anthracite);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      border-bottom: 2px solid transparent;
+      border-image: var(--spectrum) 1;
     }
-    .utility-bar .container {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .utility-bar a { color: #fff; text-decoration: none; font-weight: 500; }
 
-    /* Sticky Glass Header */
-    header {
-      position: sticky;
-      top: 12px;
-      z-index: 100;
-      margin: 12px auto 0;
-      max-width: 1132px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 12px 34px rgba(11, 51, 66, 0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+    .utility-bar .container {
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-    .brand img { height: 46px; width: auto; }
-    .brand-title { font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1.1; color: var(--teal-deep); }
-    .brand-sub { font-size: 0.76rem; color: var(--muted); }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
-    nav a {
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    nav a:hover { background: rgba(17, 75, 95, 0.09); color: var(--teal); }
 
-    /* Hero */
-    .hero { padding: 28px 0 48px; }
-    .hero-visual {
-      position: relative;
-      border-radius: 34px;
-      overflow: hidden;
-      min-height: 480px;
-      display: flex;
-      align-items: flex-end;
-      box-shadow: 0 28px 64px rgba(11, 51, 66, 0.16);
+    .utility-bar a { text-decoration: none; color: #fff; }
+    .utility-bar a:hover { text-decoration: underline; }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--line);
     }
-    .hero-visual img {
+
+    .main-header .container {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand img { height: 48px; width: auto; }
+    .brand-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--anthracite);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--prussian);
+      margin-top: 2px;
+    }
+
+    nav.site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.site-nav a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    nav.site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--prussian);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav.site-nav a:hover::after { transform: scaleX(1); }
+
+    /* Full-bleed Architectural HQ Hero */
+    .hero {
+      position: relative;
+      height: 620px;
+      overflow: hidden;
+      background: var(--anthracite);
+    }
+
+    .hero-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 42%;
     }
-    .hero-visual::after {
+
+    .hero::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11, 51, 66, 0.12) 25%, rgba(11, 51, 66, 0.82) 100%);
+      background: linear-gradient(90deg, rgba(16, 20, 24, 0.84) 0%, rgba(16, 20, 24, 0.38) 52%, rgba(16, 20, 24, 0.12) 100%);
     }
-    .hero-content {
+
+    .hero .container {
       position: relative;
       z-index: 2;
-      padding: 44px;
-      max-width: 680px;
-      color: #fff;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 52px;
     }
-    .hero-content h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      line-height: 1.05;
+
+    .hero-card {
+      max-width: 560px;
+      padding: 36px 40px;
+      background: rgba(22, 26, 30, 0.8);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--spectrum);
+    }
+
+    .hero-card h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
       margin-bottom: 10px;
     }
-    .hero-content p { font-size: 1.2rem; opacity: 0.92; margin-bottom: 24px; }
-    .hero-cta {
+
+    .hero-card p {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
       display: inline-flex;
-      padding: 14px 26px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      align-items: center;
+      padding: 13px 26px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: var(--prussian);
       color: #fff;
       text-decoration: none;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
-    /* Radiator Strip */
-    .strip-img {
-      margin: 24px 0 64px;
-      border-radius: 28px;
+    .btn-primary:hover { background: #0c587e; }
+
+    /* Radiator Transition Band */
+    .radiator-strip {
+      height: 300px;
       overflow: hidden;
-      max-height: 320px;
-      box-shadow: 0 18px 42px rgba(11, 51, 66, 0.08);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--limestone);
     }
-    .strip-img img { width: 100%; height: 320px; object-fit: cover; display: block; }
 
-    /* About */
-    .about { padding: 24px 0 80px; }
+    .radiator-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Modernized Asymmetric Overlap Manifesto */
+    .about-section {
+      padding: 96px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
     .about-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1.08fr;
       align-items: center;
     }
-    .about-photo { border-radius: 30px; overflow: hidden; box-shadow: 0 22px 54px rgba(11, 51, 66, 0.14); }
-    .about-photo img { width: 100%; height: 500px; object-fit: cover; display: block; }
-    .about-card {
-      padding: 46px 42px;
-      border-radius: 30px;
-      background: linear-gradient(145deg, var(--teal), var(--teal-deep));
-      color: #fff;
-      box-shadow: 0 26px 60px rgba(11, 51, 66, 0.22), inset 0 1px 0 rgba(255,255,255,0.22);
-    }
-    .about-card h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      line-height: 1.2;
-      margin-bottom: 18px;
-    }
-    .about-card p { color: rgba(255, 255, 255, 0.88); font-size: 1.02rem; }
 
-    /* Services */
-    .services-banner {
-      padding: 56px 32px;
-      border-radius: 32px;
-      background: linear-gradient(135deg, #0b3342, #155e75);
-      color: #fff;
-      text-align: center;
-      margin-bottom: 36px;
-      box-shadow: 0 22px 54px rgba(11, 51, 66, 0.16);
+    .about-photo {
+      height: 580px;
+      border: 1px solid var(--line);
+      background: var(--limestone);
     }
-    .services-banner h2 { font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 8px; }
-    .services-banner p { opacity: 0.86; font-size: 1.05rem; }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-panel {
+      margin-left: -72px;
+      position: relative;
+      z-index: 2;
+      background: var(--prussian);
+      color: #ffffff;
+      padding: 58px 54px;
+      border-radius: 2px;
+      box-shadow: 0 28px 64px rgba(6, 46, 66, 0.22);
+      border-top: 3px solid var(--anthracite);
+    }
+
+    .about-eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 16px;
+    }
+
+    .about-panel h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .about-panel p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    /* Dark Engineering Services Header + Swiss Grid */
+    .services-header {
+      background: var(--anthracite);
+      color: #ffffff;
+      padding: 68px 0;
+      border-bottom: 2px solid transparent;
+      border-image: var(--spectrum) 1;
+    }
+
+    .services-header .container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .services-header h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .services-header p {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .services-section {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
 
     .services-grid {
+      max-width: 1320px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 80px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
-    .service-card {
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 18px 44px rgba(11, 51, 66, 0.07);
-      overflow: hidden;
+
+    .service-col {
       display: flex;
       flex-direction: column;
+      border-right: 1px solid var(--line);
+      transition: background 0.3s ease;
     }
-    .service-card .img-frame { height: 220px; }
-    .service-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .service-col:last-child { border-right: none; }
+    .service-col:hover { background: var(--limestone); }
+
+    .service-index {
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--line);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--prussian);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .service-img {
+      height: 250px;
+      border-bottom: 1px solid var(--line);
+      background: #e9e6de;
+    }
+
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .service-body {
-      padding: 28px 24px 30px;
+      padding: 32px 28px 36px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      text-align: center;
-    }
-    .service-body h3 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.45rem;
-      color: var(--teal-deep);
-      margin-bottom: 12px;
-    }
-    .service-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; }
-    .service-btn {
-      margin-top: auto;
-      padding-top: 18px;
-    }
-    .service-btn a {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(17, 75, 95, 0.25);
-      background: rgba(17, 75, 95, 0.07);
-      color: var(--teal-deep);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
     }
 
-    /* Contact */
-    .contact-section {
-      padding: 64px 0;
-      background: linear-gradient(180deg, rgba(235, 228, 216, 0.55), rgba(235, 228, 216, 0.25));
-      border-radius: 40px;
-      margin-bottom: 48px;
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: start;
-    }
-    .contact-info h2 { font-family: 'Newsreader', Georgia, serif; font-size: 2.3rem; color: var(--teal-deep); margin-bottom: 18px; }
-    .contact-info p { margin-bottom: 10px; font-size: 1.02rem; color: var(--ink); }
-    .contact-info a { color: var(--teal); text-decoration: none; font-weight: 600; }
-    .contact-form {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      padding: 34px;
-      border-radius: 28px;
-      box-shadow: 0 20px 50px rgba(11, 51, 66, 0.08);
-      display: grid;
-      gap: 14px;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .contact-form label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--teal-deep); margin-bottom: 5px; }
-    .contact-form input, .contact-form textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(17, 75, 95, 0.18);
-      background: rgba(255, 255, 255, 0.9);
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    .contact-form textarea { min-height: 110px; resize: vertical; }
-    .submit-btn {
-      padding: 14px 24px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.3);
-      background: linear-gradient(135deg, var(--teal), var(--teal-deep));
-      color: #fff;
+    .service-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.42rem;
       font-weight: 700;
-      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--anthracite);
+      margin-bottom: 14px;
+      line-height: 1.22;
+    }
+
+    .service-body p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-body p.highlight {
+      color: var(--prussian);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .service-cta {
+      margin-top: auto;
+      padding-top: 26px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 2px;
+      border: 1px solid var(--anthracite);
+      background: transparent;
+      color: var(--anthracite);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    /* Bottom Strip & Footer */
-    .bottom-strip { border-radius: 28px; overflow: hidden; height: 220px; margin-bottom: 36px; }
-    .bottom-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    footer {
-      padding: 28px 0 48px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .btn-outline:hover {
+      background: var(--prussian);
+      border-color: var(--prussian);
+      color: #fff;
     }
-    .socials { display: flex; justify-content: center; gap: 16px; margin: 14px 0; }
-    .socials a { display: inline-flex; padding: 8px; border-radius: 999px; background: rgba(17, 75, 95, 0.08); }
-    .socials img { width: 20px; height: 20px; display: block; }
 
-    @media (max-width: 900px) {
-      .about-grid, .services-grid, .contact-grid { grid-template-columns: 1fr; }
-      header { border-radius: 24px; flex-direction: column; margin: 12px 16px 0; }
+    /* Warm Limestone Contact Desk */
+    .contact-section {
+      background: var(--limestone);
+      padding: 88px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--anthracite);
+      margin-bottom: 28px;
+    }
+
+    .coord-row {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .coord-row:last-child { border-bottom: 1px solid var(--line); }
+
+    .coord-row span.label {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--prussian);
+      margin-bottom: 4px;
+    }
+
+    .coord-row p, .coord-row a {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--anthracite);
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .coord-row a:hover { color: var(--prussian); }
+
+    .contact-form {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--prussian);
+      padding: 40px;
+      border-radius: 2px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-form label {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--anthracite);
+      margin-bottom: 6px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #fcfcfb;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--prussian);
+      background: #fff;
+    }
+
+    .contact-form textarea { min-height: 118px; resize: vertical; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 24px;
+      border: 1px solid var(--prussian);
+      border-radius: 2px;
+      background: var(--prussian);
+      color: #fff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--prussian-deep); }
+
+    /* Bottom Strip & Anthracite Footer */
+    .bottom-strip {
+      height: 220px;
+      overflow: hidden;
+      background: var(--anthracite);
+    }
+
+    .bottom-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+
+    footer {
+      background: var(--anthracite);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 36px 0;
+      border-top: 2px solid transparent;
+      border-image: var(--spectrum) 1;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.84rem;
+    }
+
+    .footer-phones {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .socials a {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .socials a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .socials img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 0; }
+      .about-photo { height: 380px; }
+      .about-panel { margin-left: 0; padding: 42px 30px; }
+      .services-grid { grid-template-columns: 1fr; border-left: none; border-right: none; }
+      .service-col { border-right: none; border-bottom: 1px solid var(--line); }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 0 20px; }
+      .utility-bar .container { height: auto; padding: 8px 20px; font-size: 0.68rem; }
+      .main-header .container { height: 68px; }
+      nav.site-nav { display: none; }
+      .hero { height: 500px; }
+      .hero-card { padding: 26px 22px; }
       .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 26px 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
-<body class="gate-locked" data-company="SARL Cordier Energies" data-hash="85dadbb32b848dd50ab31148b8035b9853f346ab99e32a3b5304798c67318824">
+<body class="gate-locked" data-company="SARL Cordier Energies" data-accent="#0ea5e9" data-hash="85dadbb32b848dd50ab31148b8035b9853f346ab99e32a3b5304798c67318824">
   <div id="site-content">
     <div class="utility-bar">
       <div class="container">
@@ -301,159 +655,198 @@
       </div>
     </div>
 
-    <header>
-      <a class="brand" href="#accueil">
-        <img src="https://static.wixstatic.com/media/b7c749_fbc644ab20364b3e8b88cf9cc3892781~mv2.png/v1/fill/w_56,h_79,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ogo.png" alt="ogo.png">
-        <div>
-          <div class="brand-title">Cordier Energies</div>
-          <div class="brand-sub">Plomberie Chauffage Climatisation</div>
-        </div>
-      </a>
-      <nav aria-label="Site">
-        <a href="#accueil">Accueil</a>
-        <a href="#apropos">À propos</a>
-        <a href="#prestations">Prestations</a>
-        <a href="#contact">Contact</a>
-        <a href="#accueil">Bienvenue</a>
-      </nav>
+    <header class="main-header">
+      <div class="container">
+        <a class="brand" href="#accueil">
+          <img src="https://static.wixstatic.com/media/b7c749_fbc644ab20364b3e8b88cf9cc3892781~mv2.png/v1/fill/w_56,h_79,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ogo.png" alt="ogo.png">
+          <div>
+            <div class="brand-name">Cordier Energies</div>
+            <div class="brand-sub">Plomberie Chauffage Climatisation</div>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Site">
+          <a href="#accueil">Accueil</a>
+          <a href="#apropos">À propos</a>
+          <a href="#prestations">Prestations</a>
+          <a href="#contact">Contact</a>
+          <a href="#accueil">Bienvenue</a>
+        </nav>
+      </div>
     </header>
 
-    <main class="container">
-      <section id="accueil" class="hero" data-reveal>
-        <div class="hero-visual">
-          <img src="https://static.wixstatic.com/media/b7c749_68b6aee344c44c40b8d55a0ae80432bd~mv2.jpg/v1/fill/w_1581,h_825,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b7c749_68b6aee344c44c40b8d55a0ae80432bd~mv2.jpg" alt="20231227_135937.jpg">
-          <div class="hero-content">
+    <main>
+      <section id="accueil" class="hero">
+        <img class="hero-bg" src="https://static.wixstatic.com/media/b7c749_68b6aee344c44c40b8d55a0ae80432bd~mv2.jpg/v1/fill/w_1581,h_825,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b7c749_68b6aee344c44c40b8d55a0ae80432bd~mv2.jpg" alt="20231227_135937.jpg">
+        <div class="container">
+          <div class="hero-card" data-reveal>
             <h1>Cordier Energies</h1>
             <p>Plomberie Chauffage Climatisation</p>
-            <a href="#contact" class="glass-btn hero-cta">Nous contacter</a>
+            <a class="spec-btn btn-primary" href="#contact"><span>Nous contacter</span></a>
           </div>
         </div>
       </section>
 
-      <div class="strip-img img-frame" data-reveal>
+      <div class="radiator-strip img-frame" data-reveal="curtain">
         <img src="https://static.wixstatic.com/media/dc7f813f79224313827ee7cf4550b31e.jpg/v1/fill/w_1348,h_863,fp_0.50_0.50,q_85,enc_avif,quality_auto/dc7f813f79224313827ee7cf4550b31e.jpg" alt="Getting Warmer" loading="lazy">
       </div>
 
-      <section id="apropos" class="about">
-        <div class="about-grid">
-          <div class="about-photo img-frame" data-reveal>
-            <img src="https://static.wixstatic.com/media/b7c749_bd825800a4e644e5b14ed8f0d12fa7db~mv2.jpg/v1/fill/w_560,h_880,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_20190816_165454.jpg" alt="IMG_20190816_165454.jpg" loading="lazy">
-          </div>
-          <div class="glass-card about-card" data-reveal data-reveal-delay="1">
-            <h2>SARL Cordier Energies<br>53200 Château- Gontier / Saint-Fort</h2>
-            <p>Professionnel spécialisé dans l’entretien de chaudière, installation de chauffage et de pompes à chaleur sur Château-Gontier et les alentours . J’interviens sur tout type de chaudière et chauffage gaz et fioul.Créée en 2021 par Florian CORDIER la société CORDIER ENERGIES met à votre disposition un service axé sur des contrats de maintenance pour la maintenance des bâtiments tertiaires afin de vous offrir des prestations qualitatives et transparentes.J’interviens en entretien de chauffage et remplacement ou dépannage sur Château-Gontier et alentours.</p>
+      <section id="apropos" class="about-section">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-photo img-frame" data-reveal="curtain">
+              <img src="https://static.wixstatic.com/media/b7c749_bd825800a4e644e5b14ed8f0d12fa7db~mv2.jpg/v1/fill/w_560,h_880,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_20190816_165454.jpg" alt="IMG_20190816_165454.jpg" loading="lazy">
+            </div>
+            <div class="about-panel" data-reveal data-reveal-delay="1">
+              <div class="about-eyebrow">Présentation &middot; Mayenne 53</div>
+              <h2>SARL Cordier Energies<br>53200 Château- Gontier / Saint-Fort</h2>
+              <p>Professionnel spécialisé dans l’entretien de chaudière, installation de chauffage et de pompes à chaleur sur Château-Gontier et les alentours . J’interviens sur tout type de chaudière et chauffage gaz et fioul.Créée en 2021 par Florian CORDIER la société CORDIER ENERGIES met à votre disposition un service axé sur des contrats de maintenance pour la maintenance des bâtiments tertiaires afin de vous offrir des prestations qualitatives et transparentes.J’interviens en entretien de chauffage et remplacement ou dépannage sur Château-Gontier et alentours.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="prestations">
-        <div class="services-banner" data-reveal>
-          <h2>En savoir plus sur nos services</h2>
-          <p>Pourquoi choisir Cordier energies ?</p>
+      <section id="prestations" class="services-section">
+        <div class="services-header">
+          <div class="container" data-reveal>
+            <h2>En savoir plus sur nos services</h2>
+            <p>Pourquoi choisir Cordier energies ?</p>
+          </div>
         </div>
 
         <div class="services-grid">
-          <article class="glass-card service-card" data-reveal>
-            <div class="img-frame">
+          <article class="service-col" data-reveal>
+            <div class="service-index"><span>01</span><span>CHAUFFAGE</span></div>
+            <div class="service-img img-frame">
               <img src="https://static.wixstatic.com/media/b7c749_563718cd3fef4a6cabfeeb8ce09435ce~mv2.jpg/v1/fill/w_428,h_375,fp_0.50_0.50,lg_1,q_80,enc_avif,quality_auto/b7c749_563718cd3fef4a6cabfeeb8ce09435ce~mv2.jpg" alt="a2465b52d8b88e53abfb648c6e8c4e0c6574a3c4.jpg" loading="lazy">
             </div>
             <div class="service-body">
               <h3>Entretien Chauffage GAZ FUEL</h3>
-              <p>Toujours prêts,</p>
+              <p class="highlight">Toujours prêts,</p>
               <p>Du lundi au vendredi</p>
               <p>9h00 12h00</p>
               <p>13h30 18h00</p>
-              <div class="service-btn"><a href="#contact" class="glass-btn">En découvrir plus</a></div>
+              <div class="service-cta">
+                <button type="button" class="spec-btn btn-outline" data-subject="Entretien Chauffage GAZ FUEL"><span>En découvrir plus</span><span>&rarr;</span></button>
+              </div>
             </div>
           </article>
 
-          <article class="glass-card service-card" data-reveal data-reveal-delay="1">
-            <div class="img-frame">
+          <article class="service-col" data-reveal data-reveal-delay="1">
+            <div class="service-index"><span>02</span><span>CEMAFROID</span></div>
+            <div class="service-img img-frame">
               <img src="https://static.wixstatic.com/media/b7c749_7d9ea8a6bbab490b86f60d6b914d709d~mv2.png/v1/fill/w_428,h_375,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b7c749_7d9ea8a6bbab490b86f60d6b914d709d~mv2.png" alt="Clim.png" loading="lazy">
             </div>
             <div class="service-body">
               <h3>Service Fluides Frigorigènes</h3>
-              <p>Certifiée CEMAFROID</p>
+              <p class="highlight">Certifiée CEMAFROID</p>
               <p>Pompe à chaleur, Chauffe eau thermodynamique, climatisation</p>
-              <div class="service-btn"><a href="#contact" class="glass-btn">En découvrir plus</a></div>
+              <div class="service-cta">
+                <button type="button" class="spec-btn btn-outline" data-subject="Service Fluides Frigorigènes"><span>En découvrir plus</span><span>&rarr;</span></button>
+              </div>
             </div>
           </article>
 
-          <article class="glass-card service-card" data-reveal data-reveal-delay="2">
-            <div class="img-frame">
+          <article class="service-col" data-reveal data-reveal-delay="2">
+            <div class="service-index"><span>03</span><span>PLOMBERIE</span></div>
+            <div class="service-img img-frame">
               <img src="https://static.wixstatic.com/media/b7c749_1a8c6427c9954abbabadd10574ba6837~mv2.jpg/v1/fill/w_428,h_375,fp_0.50_0.50,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/b7c749_1a8c6427c9954abbabadd10574ba6837~mv2.jpg" alt="99695ae50a544b85ae5008de60103c75.jpg" loading="lazy">
             </div>
             <div class="service-body">
               <h3>Plomberie</h3>
-              <p>Une qualité inégalée,</p>
+              <p class="highlight">Une qualité inégalée,</p>
               <p>Réparations diverses</p>
               <p>Création de Salle de bain</p>
-              <div class="service-btn"><a href="#contact" class="glass-btn">En découvrir plus</a></div>
+              <div class="service-cta">
+                <button type="button" class="spec-btn btn-outline" data-subject="Plomberie"><span>En découvrir plus</span><span>&rarr;</span></button>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="contact" class="contact-section" data-reveal>
-        <div class="container contact-grid">
-          <div class="contact-info">
-            <h2>Nous contacter</h2>
-            <p>39 Avenue des Sablonnières 53200 Château-Gontier / Saint-Fort</p>
-            <p><a href="mailto:cordierenergies@orange.fr">cordierenergies@orange.fr</a></p>
-            <p>02 53 68 57 76 - 06 70 68 91 78</p>
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info" data-reveal>
+              <h2>Nous contacter</h2>
+              <div class="coord-row">
+                <span class="label">Adresse</span>
+                <p>39 Avenue des Sablonnières 53200 Château-Gontier / Saint-Fort</p>
+              </div>
+              <div class="coord-row">
+                <span class="label">E-mail</span>
+                <a href="mailto:cordierenergies@orange.fr">cordierenergies@orange.fr</a>
+              </div>
+              <div class="coord-row">
+                <span class="label">Téléphone</span>
+                <p>02 53 68 57 76 - 06 70 68 91 78</p>
+              </div>
+            </div>
+
+            <form class="contact-form" data-reveal data-reveal-delay="1" onsubmit="event.preventDefault(); alert('Aperçu de maquette : ce formulaire sera connecté à votre messagerie lors de la mise en ligne.');">
+              <div class="form-row">
+                <div>
+                  <label for="c-nom">Nom *</label>
+                  <input id="c-nom" type="text" placeholder="Saisissez votre nom" required>
+                </div>
+                <div>
+                  <label for="c-email">E-mail *</label>
+                  <input id="c-email" type="email" placeholder="Saisissez votre e-mail" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="c-tel">Téléphone</label>
+                  <input id="c-tel" type="tel" placeholder="Saisissez votre numéro de tél.">
+                </div>
+                <div>
+                  <label for="c-adr">Adresse</label>
+                  <input id="c-adr" type="text" placeholder="Saisissez votre adresse">
+                </div>
+              </div>
+              <div>
+                <label for="c-obj">Objet</label>
+                <input id="c-obj" type="text" placeholder="Saisissez l'objet">
+              </div>
+              <div>
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" placeholder="Rédigez votre message ici..."></textarea>
+              </div>
+              <button type="submit" class="spec-btn submit-btn"><span>Envoyer</span></button>
+            </form>
           </div>
-          <form class="glass-card contact-form" onsubmit="event.preventDefault(); alert('Aperçu de maquette : ce formulaire sera connecté à votre messagerie lors de la mise en ligne.');">
-            <div class="form-row">
-              <div>
-                <label>Nom *</label>
-                <input type="text" placeholder="Saisissez votre nom" required>
-              </div>
-              <div>
-                <label>E-mail *</label>
-                <input type="email" placeholder="Saisissez votre e-mail" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div>
-                <label>Téléphone</label>
-                <input type="tel" placeholder="Saisissez votre numéro de tél.">
-              </div>
-              <div>
-                <label>Adresse</label>
-                <input type="text" placeholder="Saisissez votre adresse">
-              </div>
-            </div>
-            <div>
-              <label>Objet</label>
-              <input type="text" placeholder="Saisissez l'objet">
-            </div>
-            <div>
-              <label>Message</label>
-              <textarea placeholder="Rédigez votre message ici..."></textarea>
-            </div>
-            <button type="submit" class="glass-btn submit-btn">Envoyer</button>
-          </form>
         </div>
       </section>
 
-      <div class="bottom-strip img-frame" data-reveal>
+      <div class="bottom-strip img-frame" data-reveal="curtain">
         <img src="https://static.wixstatic.com/media/24e2db0936ad4487bef77fe444158a9a.jpg/v1/fill/w_1418,h_572,fp_0.50_0.50,q_85,enc_avif,quality_auto/24e2db0936ad4487bef77fe444158a9a.jpg" alt="Radiator" loading="lazy">
       </div>
     </main>
 
     <footer>
-      <div class="container">
-        <p><strong>02 53 68 57 76 - 06 70 68 91 78</strong></p>
+      <div class="container footer-inner">
+        <span class="footer-phones">02 53 68 57 76 - 06 70 68 91 78</span>
         <div class="socials" aria-label="Barre de réseaux sociaux">
           <a href="https://www.facebook.com/wix" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/0fdef751204647a3bbd7eaa2827ed4f9.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Facebook.png" alt="Facebook"></a>
           <a href="https://twitter.com/Wix" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/c7d035ba85f6486680c2facedecdcf4d.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Twitter.png" alt="Twitter"></a>
           <a href="https://www.linkedin.com/company/wix-com" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/6ea5b4a88f0b4f91945b40499aa0af00.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LinkedIn.png" alt="LinkedIn"></a>
         </div>
-        <p>©2021 par Cordier energies. Créé avec Wix.com</p>
+        <span>©2021 par Cordier energies. Créé avec Wix.com</span>
       </div>
     </footer>
   </div>
   <script src="../shared/gate.js"></script>
   <script src="../shared/motion.js"></script>
+  <script>
+    document.querySelectorAll('[data-subject]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const subj = document.getElementById('c-obj');
+        if (subj) subj.value = btn.getAttribute('data-subject');
+        const contact = document.getElementById('contact');
+        if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => { if (subj) subj.focus(); }, 650);
+      });
+    });
+  </script>
 </body>
 </html>
